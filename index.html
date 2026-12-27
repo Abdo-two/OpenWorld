@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c5e2dd" />
+  <meta name="description" content="A quiet first-person journey through the world's most beautiful wild places." />
+  <title>Elsewhere — a world to wander</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <main id="world" aria-label="Elsewhere open world explorer"></main>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Elsewhere home"><span class="brand-mark">e</span><span>elsewhere<span class="brand-dot">.</span></span></a>
+    <div class="top-center"><span class="live-dot"></span><span id="header-place">NORWAY&nbsp; / &nbsp;FJORDLAND</span><span class="top-divider"></span><span class="time-label">A WORLD TO WANDER</span></div>
+    <button id="sound-toggle" class="sound-toggle" aria-label="Toggle nature sounds"><span class="sound-icon">♫</span><span id="sound-label">SOUND OFF</span></button>
+  </header>
+
+  <section class="welcome" id="welcome">
+    <div class="welcome-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT DEEP BREATH</div>
+      <h1>Out here,<br>the world <em>opens.</em></h1>
+      <p class="welcome-description">Leave the noise behind. Wander through wild places, follow the light, and find a little room to breathe.</p>
+      <button class="enter-button" id="enter-world"><span>Enter the landscape</span><span class="enter-arrow">↗</span></button>
+      <div class="welcome-foot"><span class="small-sun">◉</span> Best experienced with sound</div>
+    </div>
+    <div class="welcome-right">
+      <div class="edition">A SMALL ATLAS OF BIG FEELINGS <span>№ 01 — 05</span></div>
+      <div class="destination-heading"><span>CHOOSE YOUR HORIZON</span><span class="dest-count">05 PLACES</span></div>
+      <div class="destinations" id="destinations"></div>
+      <div class="welcome-note"><span class="note-star">✳</span><span>Take your time. There is nowhere else you need to be.</span></div>
+    </div>
+    <div class="welcome-bottom"><span>SCROLL LESS. WANDER MORE.</span><span>USE WASD TO MOVE&nbsp; · &nbsp;MOUSE TO LOOK</span></div>
+  </section>
+
+  <section class="hud hidden" id="hud">
+    <div class="hud-place"><span class="hud-kicker">YOU ARE WANDERING IN</span><strong id="hud-name">FJORDLAND, NORWAY</strong><span id="hud-subtitle">A quiet edge of the world</span></div>
+    <div class="hud-center"><span class="compass-label">N</span><div class="compass"><span></span></div><span class="compass-label">S</span></div>
+    <button class="map-button" id="open-places"><span>◎</span> PLACES <kbd>TAB</kbd></button>
+    <div class="reticle"><i></i><i></i></div>
+    <div class="walk-hint" id="walk-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>TO WANDER</span><span class="hint-sep">·</span><span class="keycap">SHIFT</span><span>TO ROAM</span></div>
+    <div class="arrival-toast" id="arrival-toast"><span>✳</span><span id="arrival-text">A new horizon awaits</span></div>
+  </section>
+
+  <section class="place-menu hidden" id="place-menu">
+    <div class="menu-panel">
+      <div class="menu-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> PICK A NEW HORIZON</div><h2>Where to <em>next?</em></h2></div><button class="close-menu" id="close-places" aria-label="Close places">×</button></div>
+      <div class="menu-destinations" id="menu-destinations"></div>
+      <div class="menu-foot"><span>YOUR WORLD, AT YOUR PACE</span><span>ESC TO RETURN</span></div>
+    </div>
+  </section>
+
+  <div id="loading" class="loading"><span class="loading-mark">e</span><span>PREPARING YOUR HORIZON</span></div>
+  <div id="error" class="error hidden">The landscape could not be opened. Please refresh to try again.</div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
