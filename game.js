@@ -14,18 +14,27 @@ scene.background = new THREE.Color('#a8c9c8');
 scene.fog = new THREE.FogExp2('#a8c9c8', 0.0046);
 const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.1, 950);
 camera.rotation.order = 'YXZ';
-const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance', alpha:false });
+} catch (error) {
+  document.querySelector('#loading').classList.add('hide');
+  document.querySelector('#error').textContent='This landscape needs WebGL enabled in your browser.';
+  document.querySelector('#error').classList.remove('hidden');
+  throw error;
+}
+const lowPower = /SwiftShader|HeadlessChrome/i.test(navigator.userAgent) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1 : 1.7));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !lowPower;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 root.appendChild(renderer.domElement);
 
 const hemi = new THREE.HemisphereLight(0xe4f3ef, 0x596958, 1.45); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffe7c1, 3.0); sun.position.set(-48, 105, 42); sun.castShadow = true;
+const sun = new THREE.DirectionalLight(0xffe7c1, 3.0); sun.position.set(-48, 105, 42); sun.castShadow = !lowPower;
 sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-95; sun.shadow.camera.right=95; sun.shadow.camera.top=95; sun.shadow.camera.bottom=-95; sun.shadow.bias=-0.0004; scene.add(sun);
 const fill = new THREE.DirectionalLight(0xaed9e2, 0.7); fill.position.set(50,40,-90); scene.add(fill);
 
@@ -206,5 +215,5 @@ function update(dt,time){
  for(const o of world.children){if(o.isGroup&&o.children.length===5&&o.position.y>38){o.position.x+=Math.sin(time*.04+o.position.z)*dt*.5}}
 }
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime;update(dt,time);renderer.render(scene,camera)}
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,lowPower?1:1.7))});
 try{buildPlace(places[0]);animate();setTimeout(()=>{const loading=document.querySelector('#loading');loading.classList.add('hide');setTimeout(()=>loading.remove(),600)},500)}catch(error){console.error(error);document.querySelector('#loading').classList.add('hide');document.querySelector('#error').classList.remove('hidden')}
